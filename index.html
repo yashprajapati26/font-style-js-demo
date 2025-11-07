@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stylish Names - All Styles + Copy</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--muted:#9aa4bf;--accent:#7c3aed;--success:#16a34a}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:linear-gradient(180deg,#071029 0%, #07152b 60%); color:#e6eef8; min-height:100vh}
+    header{padding:24px; max-width:1200px; margin:0 auto}
+    h1{margin:0 0 8px;font-size:20px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .controls input[type=text]{flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:inherit}
+    .controls .small{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)}
+    .controls label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+
+    #list{max-width:1200px;margin:18px auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));border-radius:14px;padding:12px;min-height:120px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.04);transition:transform .22s ease}
+    .card:hover{transform:translateY(-4px)}
+    .font-name{font-weight:700;color:#f8fafc;font-size:13px}
+    .sample{flex:1;display:flex;align-items:flex-end;font-size:22px;line-height:1.05;word-break:break-word;white-space:pre-wrap}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted);gap:8px}
+    .meta .left{display:flex;align-items:center;gap:8px}
+    .copy-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:13px}
+    .copy-btn.copied{border-color:var(--success);color:var(--success)}
+    .small-muted{font-size:12px;color:var(--muted)}
+
+    .spinner{display:flex;justify-content:center;padding:28px;color:var(--muted)}
+    footer{max-width:1200px;margin:40px auto;color:var(--muted);font-size:13px;padding:0 12px;text-align:center}
+    @media (max-width:520px){.sample{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 Stylish Names — All Styles (Classic + Creative) ✨</h1>
+    <p class="lead">You can toggle decorations (emoji/patterns) to see the plain previews too. Click the copy button on any card to copy the preview text to clipboard.</p>
+
+    <div class="controls">
+      <input id="textInput" type="text" placeholder="Type a name or phrase..." value="Yash Prajapati" />
+      <select id="sizeSel" class="small" title="Font size">
+        <option value="18">18px</option>
+        <option value="20" selected>20px</option>
+        <option value="28">28px</option>
+        <option value="36">36px</option>
+      </select>
+      <label><input type="checkbox" id="decorateToggle" checked /> Decorations</label>
+      <button id="resetBtn" class="small">Reset</button>
+    </div>
+  </header>
+
+  <main id="list"></main>
+  <div id="loader" class="spinner">Scroll to load more fonts...</div>
+  <footer>
+    <div>Built with HTML/CSS/JS — combined classic fonts + creative/emoji styles. Each card has a copy button.</div>
+  </footer>
+
+<script>
+// ---------- fonts combined from previous iterations ----------
+const ALL_FONTS = [
+  'Roboto','Open+Sans','Lato','Montserrat','Poppins','Raleway','Oswald','Merriweather','Playfair+Display','Source+Sans+3','Nunito','PT+Sans','Ubuntu','Quicksand','Fira+Sans','Inconsolata','Cabin','Josefin+Sans','Oxygen','Mulish','Karla','Anton','Archivo','Barlow','Noto+Sans','Bitter','Crimson+Text','Alegreya','Hind','Exo+2','Comfortaa','Mukta','Dancing+Script','Pacifico','Cinzel','Varela+Round','Work+Sans','Zilla+Slab','Rubik','Signika','Bebas+Neue','Sarabun','Noto+Serif','Inter','Arimo','Manrope','Tajawal','Space+Grotesk','Cormorant+Garamond','Spectral','Archivo+Narrow','Heebo','Assistant','Righteous','Fugaz+One',
+  'Great+Vibes','Satisfy','Amatic+SC','Lobster','Courgette','Kaushan+Script','Cookie','Handlee','Patrick+Hand','Caveat','Indie+Flower','Yellowtail','Parisienne','Tangerine','Gloria+Hallelujah','Shadows+Into+Light','Sacramento','Nanum+Gothic','Yanone+Kaffeesatz','Abel','Carter+One','Francois+One','Play','Poiret+One','Cinzel+Decorative','Chewy','Lobster+Two','Alfa+Slab+One','Merienda','Bangers','Orbitron','Audiowide','Monoton','Press+Start+2P','Fredericka+the+Great','Special+Elite','Patrick+Hand+SC','Rock+Salt','Nothing+You+Could+Do','Covered+By+Your+Grace','Baloo+2','Baloo+Bhai+2','Chakra+Petch','Teko','Rajdhani','Titillium+Web','Encode+Sans','Kanit','Exo','Prompt','Saira+Condensed','Questrial','DM+Sans','Urbanist','Lexend','Outfit','Syne','Asap','Jost','Gajraj+One','Black+Ops+One','Russo+One','Unica+One',
+  // fancy / creative
+  'Fredoka+One','Ewert','Fascinate','Faster+One','Geostar','Henny+Penny','Gravitas+One','Ceviche+One','Eater','Nosifer','Berkshire+Swash','Shrikhand','Fontdiner+Swanky','Fruktur','Euphoria+Script','Luckiest+Guy','Miltonian','Miltonian+Tattoo','Bungee','Bungee+Inline','Bungee+Shade','Metal+Mania','Rubik+Distressed','Rubik+Spray+Paint','Rubik+Glitch','Rubik+Rubble','Rubik+Scribble','Rubik+Ink+Blot','Rubik+Pixels','Rubik+Wet+Paint','Rubik+Marker+Hatch','Rubik+Maps','Rubik+Microbe','Rubik+Maze','Rubik+Vinyl','Rubik+Lines','Rubik+Puddles','Rubik+Beastly','Rubik+Storm','Rubik+Burned','Rubik+Doodle+Triangles','Rubik+Leak','Rye','Limelight','Sancreek','UnifrakturCook','UnifrakturMaguntia','Titan+One','Rampart+One','Ribeye','Ribeye+Marrow','Rampart+One','Outfit'
+];
+
+// decorative emoji/pattern list
+const creativePatterns = [ '✨','💫','🌸','🌈','🔥','💖','⭐','🌙','🦋','🪩','🌼','🎀','🌺','💐','🎉','💎','🌹','⚡','🌻','🍀','🍁','🍄','🎵','🔱' ];
+
+const BATCH = 24; // how many fonts per scroll
+let pointer = 0;
+let sampleText = document.getElementById('textInput').value || 'Hello';
+let fontSize = +document.getElementById('sizeSel').value;
+const listEl = document.getElementById('list');
+const loader = document.getElementById('loader');
+const requestedFonts = new Set();
+
+function googleToFamily(googleName){return googleName.replace(/\+/g,' ');} 
+function ensureFontLoaded(googleName){
+  if(requestedFonts.has(googleName)) return;
+  requestedFonts.add(googleName);
+  // some font names like Noto Color Emoji cannot be loaded via Google CSS in the same way; guard
+  const href = `https://fonts.googleapis.com/css2?family=${googleName}:wght@300;400;600;700&display=swap`;
+  const link = document.createElement('link');
+  link.rel='stylesheet';
+  link.href = href;
+  document.head.appendChild(link);
+}
+
+function decorateText(text){
+  const p1 = creativePatterns[Math.floor(Math.random()*creativePatterns.length)];
+  const p2 = creativePatterns[Math.floor(Math.random()*creativePatterns.length)];
+  return `${p1} ${text} ${p2}`;
+}
+
+function createCard(googleName){
+  const fam = googleToFamily(googleName);
+  const card = document.createElement('article');
+  card.className='card';
+  card.dataset.font = googleName;
+
+  const name = document.createElement('div');
+  name.className='font-name';
+  name.textContent = fam;
+
+  const sample = document.createElement('div');
+  sample.className='sample';
+  // will set text later so decorations toggle works
+  sample.style.fontFamily = fam + ', system-ui, sans-serif';
+  sample.style.fontSize = fontSize + 'px';
+
+  const meta = document.createElement('div');
+  meta.className='meta';
+
+  const left = document.createElement('div');
+  left.className = 'left';
+  const sizeInfo = document.createElement('div');
+  sizeInfo.className = 'small-muted';
+  sizeInfo.textContent = fam + ' • ' + fontSize + 'px';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'copy-btn';
+  copyBtn.type = 'button';
+  copyBtn.textContent = 'Copy';
+  copyBtn.addEventListener('click', async ()=>{
+    const textToCopy = sample.textContent;
+    try{
+      await navigator.clipboard.writeText(textToCopy);
+      copyBtn.classList.add('copied');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(()=>{copyBtn.classList.remove('copied');copyBtn.textContent='Copy';},1400);
+    }catch(e){
+      // fallback
+      const ta = document.createElement('textarea');ta.value = textToCopy;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+      copyBtn.classList.add('copied');copyBtn.textContent = 'Copied!';
+      setTimeout(()=>{copyBtn.classList.remove('copied');copyBtn.textContent='Copy';},1400);
+    }
+  });
+
+  left.appendChild(sizeInfo);
+  meta.appendChild(left);
+
+  const right = document.createElement('div');
+  right.style.display='flex';
+  right.style.alignItems='center';
+  right.style.gap='8px';
+  right.appendChild(copyBtn);
+  meta.appendChild(right);
+
+  card.appendChild(name);
+  card.appendChild(sample);
+  card.appendChild(meta);
+
+  // observe for lazy load
+  observer.observe(card);
+  return card;
+}
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const card = entry.target;
+      const gName = card.dataset.font;
+      // load font file
+      ensureFontLoaded(gName);
+      // set sample text according to decorate toggle
+      const fam = googleToFamily(gName);
+      const sampleEl = card.querySelector('.sample');
+      sampleEl.style.fontFamily = fam + ', system-ui, sans-serif';
+      sampleEl.style.fontSize = fontSize + 'px';
+      const decorated = document.getElementById('decorateToggle').checked;
+      sampleEl.textContent = decorated ? decorateText(sampleText) : sampleText;
+      observer.unobserve(card);
+    }
+  });
+},{rootMargin:'220px'});
+
+function renderBatch(){
+  const end = Math.min(pointer + BATCH, ALL_FONTS.length);
+  for(let i = pointer; i < end; i++){
+    const card = createCard(ALL_FONTS[i]);
+    listEl.appendChild(card);
+  }
+  pointer = end;
+  if(pointer >= ALL_FONTS.length){
+    loader.textContent = 'All fonts loaded.';
+    window.removeEventListener('scroll', onScroll);
+  }
+}
+
+function resetAndRender(){
+  // clear and re-render
+  listEl.innerHTML = '';
+  pointer = 0;
+  loader.textContent = 'Scroll to load more fonts...';
+  renderBatch();
+}
+
+function onScroll(){
+  const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 600);
+  if(nearBottom && pointer < ALL_FONTS.length){
+    renderBatch();
+  }
+}
+
+// update samples when user types or toggles decorations
+function updateAllSamples(){
+  const decorated = document.getElementById('decorateToggle').checked;
+  document.querySelectorAll('.card').forEach(card=>{
+    const s = card.querySelector('.sample');
+    s.textContent = decorated ? decorateText(sampleText) : sampleText;
+  });
+}
+
+// hooks
+const input = document.getElementById('textInput');
+input.addEventListener('input', (e)=>{
+  sampleText = e.target.value || ' ';
+  updateAllSamples();
+});
+
+document.getElementById('sizeSel').addEventListener('change', (e)=>{
+  fontSize = +e.target.value;
+  document.querySelectorAll('.sample').forEach(el=> el.style.fontSize = fontSize + 'px');
+});
+
+document.getElementById('decorateToggle').addEventListener('change', ()=>{
+  updateAllSamples();
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  document.getElementById('textInput').value = 'Yash Prajapati';
+  document.getElementById('sizeSel').value = 20;
+  document.getElementById('decorateToggle').checked = true;
+  sampleText = 'Yash Prajapati';
+  fontSize = 20;
+  resetAndRender();
+});
+
+// initial render
+renderBatch();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+</script>
+</body>
+</html>
